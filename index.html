@@ -31,8 +31,10 @@ iframe{border:0;display:block;transform-origin:top left;box-shadow:0 0 0 1px #44
 <header>
 <select aria-label="Устройство" id="devices"></select>
 <label><input type="number" aria-label="Ширина" min="320" max="2560" id="w"> × <input aria-label="Высота" type="number" min="320" max="2560" id="h"></label>
-</header>
-<main><div id="viewport"><div><iframe src="/dsl2/stop-loss/" title="Default Stop Loss"></iframe></div></div></main>
+<button id="inspect" type="button">〈 〉 Код</button></header>
+<div id="workspace"><aside id="options" hidden></aside>
+<main><div id="viewport"><div><iframe src="mobile/" title="Default Stop Loss"></iframe></div></div></main><aside id="source" hidden></aside></div>
+<link rel="stylesheet" href="dev/panels.css">
 <script>
 const get=id=>document.getElementById(id),devices=get('devices'),w=get('w'),h=get('h')
 const stage=document.querySelector('main'),frame=document.querySelector('iframe')
@@ -48,7 +50,7 @@ function resize(){
  viewport.style.width=x*factor+'px'
  viewport.style.height=y*factor+'px'
  frame.parentNode.style.cssText='width:'+x*factor+'px;height:'+y*factor+'px;overflow:hidden'
- if(!drag)history.replaceState(null,'',x==382&&y==844?location.pathname:'#'+x+'x'+y)
+ if(!drag)history.replaceState(null,'',x==382&&y==844?location.pathname+location.search:'#'+x+'x'+y)
 }
 function set(x,y){
  w.value=x;h.value=y
@@ -91,4 +93,15 @@ for(const dir of ['w','e','n','s','nw','ne','sw','se']){
 }
 new ResizeObserver(resize).observe(stage)
 set(...(/^#\d+x\d+$/.test(location.hash)?location.hash.slice(1):'382x844').split('x'))
+</script>
+<script>
+const inspect=get('inspect')
+inspect.onclick=()=>{
+ const active=!document.body.classList.contains('coding')
+ document.body.classList.toggle('coding',active)
+ inspect.textContent=active?'Закрыть код':'〈 〉 Код'
+ get('options').hidden=get('source').hidden=!active
+ if(active&&!get('options').children.length)import('./dev/tool.js')
+}
+if(location.search.includes('code'))inspect.click()
 </script></html>

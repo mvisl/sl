@@ -1,0 +1,13 @@
+<!doctype html><meta charset=utf-8><main><aside><h3>Элементы</h3><nav></nav>
+<h3>Настройки</h3>
+<label for="device">Размер экрана</label><select id="device"><option>382 × 844</option><option>375 × 667</option><option>320 × 568</option><option>430 × 932</option></select>
+<div id="settings"><label for="value">Stop Loss, %</label><input type="number" min="1" max="50" value="30" id="value">
+<label for="state">Состояние</label><select id="state"><option>Обычное</option><option>Применено</option><option>Ошибка ввода</option></select></div>
+<div id="media" hidden><small>Видео загружается, пока блок вне экрана. Покажите его сразу или дождитесь готовности.</small>
+<button id="show">Показать блок</button> <button id="reset">Новый просмотр</button>
+<small id="phase"></small></div>
+<small id="hint"></small></aside>
+<article><div id="wrap"><iframe title="Пример"></iframe></div></article>
+<section><div class="bar"><select id="format" aria-label="Формат"></select><button id="copy">Копировать</button></div>
+<pre tabindex="0"></pre><div class="bar"><a id="save" download>Сохранить файл</a><a id="open" target="_blank">Открыть отдельно ↗</a></div>
+<h3>Зависимости</h3><div id="deps"></div><h3>Файлы</h3><div id="assets"></div></section></main>
