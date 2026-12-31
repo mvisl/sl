@@ -20,35 +20,5 @@ export function installDock(){
   dialog.lastChild.textContent=copy.textContent
   setTimeout(()=>dialog.lastChild.textContent='Копировать',1600)
  }
- for(const [panel,sign] of [[$('#options'),1],[source,-1]]){
-  const grip=document.createElement('div')
-  grip.className='split'
-  grip.title='Изменить ширину панели'
-  grip.tabIndex=0
-  grip.setAttribute('role','separator')
-  grip.setAttribute('aria-orientation','vertical')
-  grip.setAttribute('aria-label',sign===1?'Левая панель':'Правая панель')
-  if(sign===1)panel.after(grip)
-  else panel.before(grip)
-  function change(width){
-   const other=sign===1?source:$('#options')
-   const limit=$('#workspace').clientWidth-other.offsetWidth-350
-   panel.style.setProperty('--panel',Math.min(limit,Math.max(255,width))+'px')
-  }
-  grip.onpointerdown=e=>{
-   if(e.button!==0)return
-   grip.setPointerCapture(e.pointerId)
-   document.body.classList.add('dragging')
-   const x=e.clientX,w=panel.offsetWidth
-   grip.onpointermove=move=>change(w+sign*(move.clientX-x))
-  }
-  grip.onlostpointercapture=()=>{
-   grip.onpointermove=null
-   document.body.classList.remove('dragging')
-  }
-  grip.ondblclick=()=>panel.style.removeProperty('--panel')
-  grip.onkeydown=e=>{
-   if(['ArrowLeft','ArrowRight'].includes(e.key))change(panel.offsetWidth+sign*(e.key==='ArrowRight'?16:-16))
-  }
- }
+ constructorPanels($('#workspace'),'constructor.stop-loss.panels.v1')
 }

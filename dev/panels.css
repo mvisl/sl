@@ -1,7 +1,7 @@
 #workspace{display:flex;flex:1;min-height:0}
 #inspect,aside button{border:1px solid #47484a;background:#27282a;color:inherit;font:inherit;padding:9px 12px;border-radius:9px;cursor:pointer}
 #inspect{background:#ff693b;color:white;border:none;font-weight:600}
-aside{padding:18px;background:#1f2022;overflow:auto}
+aside{padding:18px;background:#1e1f21;overflow:auto}
 #options{width:220px}
 #source{width:clamp(340px,34vw,600px);display:flex;flex-direction:column}
 aside[hidden],aside [hidden],#source[hidden]{display:none}
@@ -16,7 +16,7 @@ aside small,aside label{display:block;color:#bfc0c3;margin:14px 0 6px;line-heigh
 #copy{background:#ff693b;color:#111;font-weight:600;border:none}
 #source a{color:#ff936f;display:inline-block;margin:3px 9px 3px 0}
 #deps{line-height:1.5}
-@media(max-width:990px){
+@media(max-width:1010px){
  body.coding{height:auto}
  .coding #workspace{display:grid;grid-template-columns:200px 1fr}
  .coding main{height:82dvh}
@@ -24,12 +24,12 @@ aside small,aside label{display:block;color:#bfc0c3;margin:14px 0 6px;line-heigh
  #source{grid-column:1/-1;width:100%;height:650px}
 }
 @media(max-width:610px){.coding #workspace{display:flex;flex-direction:column}.coding main{flex:none}}
-#options,#source{width:var(--panel,clamp(268px,24vw,372px));min-width:255px;flex:0 1 auto}
-#workspace main{min-width:300px}
-.split{display:none}
-.coding .split{width:10px;flex:none;display:grid;place-items:center;background:#262729;cursor:col-resize;touch-action:none}
-.split:after{content:'';width:3px;height:44px;background:#747578;border-radius:4px}
-.split:hover:after,.split:active:after{background:#ff6633}
+#workspace main{min-width:300px;background-color:#2a2b2e}
+body:not(.coding) .cp-grip{display:none}
+@media(min-width:1011px){
+ .coding #workspace{display:grid;grid-template-rows:minmax(0,1fr)}
+ #options,#source{width:auto;min-width:0}
+}
 #source pre{flex:none;min-height:0;height:clamp(150px,30dvh,330px);overflow:hidden;mask-image:linear-gradient(black 75%,transparent);margin-bottom:0}
 #lines{margin:0}
 #format{max-width:100%;min-width:120px}
@@ -42,5 +42,5 @@ dialog::backdrop{background:#000a}
 dialog pre{height:65dvh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#141517;padding:18px;color:#f4d2b8;line-height:1.6}
 dialog button{color:white;background:#313235;border:none;padding:10px 16px;border-radius:8px;cursor:pointer}
 #options button:hover,#source button:hover{filter:brightness(1.15)}
-@media(max-width:990px){.coding .split{display:none}#source,#options{width:auto;min-width:0}.coding #workspace{grid-template-columns:250px 1fr}}
+@media(max-width:1010px){#source,#options{width:auto;min-width:0}.coding #workspace{grid-template-columns:250px 1fr}}
 @media(max-width:610px){#workspace main{min-width:0}}

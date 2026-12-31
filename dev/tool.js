@@ -169,4 +169,5 @@ if(integrated){
  },180)
 }
 if(!integrated)resize()
+if(integrated && new URLSearchParams(location.search).has('video')) $('#mode').selectedIndex=1
 choose(!integrated&&location.hash==='#video'?3:0)
